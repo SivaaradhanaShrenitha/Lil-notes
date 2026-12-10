@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Notes — Your Little World ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✿</span>
+      <div>
+        <h1>Little Notes</h1>
+        <small>your little universe</small>
+      </div>
+    </div>
+
+    <div class="side-label">YOUR LITTLE WORLD</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="home"><span>🏡</span> My Room</button>
+      <button class="nav-item" data-page="scrapbook"><span>🎀</span> Scrapbook</button>
+      <button class="nav-item" data-page="journal"><span>📖</span> My Journal</button>
+      <button class="nav-item" data-page="garden"><span>🌷</span> Memory Garden</button>
+      <button class="nav-item" data-page="letters"><span>💌</span> Future Letters</button>
+      <button class="nav-item" data-page="todo"><span>☁️</span> Little Plans</button>
+      <button class="nav-item" data-page="calendar"><span>🗓️</span> Calendar</button>
+      <button class="nav-item" data-page="private"><span>🤍</span> Unsent Thoughts</button>
+      <button class="nav-item" data-page="victories"><span>✨</span> Tiny Victories</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div>♡　✿　♡</div>
+      <p>You are growing<br>in your own time.</p>
+      <small>made with love</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div id="todayDate"></div>
+      <div class="topbar-right">
+        <span>☁️</span>
+        <span id="greeting">A lovely day to be you</span>
+        <span>♡</span>
+      </div>
+    </header>
+
+    <!-- HOME / INTERACTIVE ROOM -->
+    <section class="page active" id="home">
+
+      <div class="home-heading">
+        <div>
+          <span class="eyebrow">A LITTLE PLACE TO CALL YOURS</span>
+          <h2>Welcome home, sunshine <span>♡</span></h2>
+          <p>Your thoughts, memories and dreams live here.</p>
+        </div>
+        <div class="day-badge">
+          <span>🌸</span>
+          <div><strong id="gardenCount">0</strong><small>flowers growing</small></div>
+        </div>
+      </div>
+
+      <div class="room-scene">
+
+        <div class="room-window">
+          <div class="window-curtain left-curtain"></div>
+          <div class="window-curtain right-curtain"></div>
+          <div class="window-sky">
+            <span class="window-sun">☀</span>
+            <span class="window-cloud cloud-one">☁</span>
+            <span class="window-cloud cloud-two">☁</span>
+            <div class="window-hills"></div>
+            <div class="window-flowers">🌷 🌼 🌷</div>
+          </div>
+          <div class="window-cross vertical"></div>
+          <div class="window-cross horizontal"></div>
+        </div>
+
+        <div class="room-wall-art">♡<small>you are enough</small></div>
+
+        <div class="room-shelf">
+          <span>📚</span><span>🪴</span><span>🕯️</span>
+          <div class="shelf-board"></div>
+        </div>
+
+        <button class="room-object diary-object" data-go="journal" title="Open your diary">
+          <span>📖</span><small>your diary</small>
+        </button>
+
+        <button class="room-object desk-object" data-go="scrapbook" title="Open your scrapbook">
+          <span>📝</span><small>little notes</small>
+        </button>
+
+        <button class="room-object calendar-object" data-go="calendar" title="Open calendar">
+          <span>🗓️</span><small>your dates</small>
+        </button>
+
+        <button class="room-object garden-object" data-go="garden" title="Visit your garden">
+          <span>🪴</span><small>memory garden</small>
+        </button>
+
+        <button class="room-object letter-object" data-go="letters" title="Open your letters">
+          <span>💌</span><small>letters</small>
+        </button>
+
+        <div class="room-desk">
+          <div class="desk-top"></div>
+          <div class="desk-drawer"></div>
+          <div class="desk-leg leg-left"></div>
+          <div class="desk-leg leg-right"></div>
+        </div>
+
+        <div class="room-rug"></div>
+        <div class="room-plant">🪴</div>
+        <div class="room-teddy">🧸</div>
+        <div class="room-lamp">💡</div>
+        <div class="room-floor-flower">🌷</div>
+
+        <div class="room-hint">Psst... click the little things around your room ♡</div>
+      </div>
+
+      <div class="daily-section">
+        <div class="daily-card">
+          <span class="eyebrow">TODAY'S LITTLE QUESTION</span>
+          <h3 id="dailyPrompt">What is one little thing that made you smile today?</h3>
+          <button class="text-button" data-go="journal">Write about it →</button>
+        </div>
+
+        <div class="daily-card memory-card">
+          <span class="eyebrow">A MEMORY FROM BEFORE</span>
+          <h3 id="memoryTitle">Your memories are waiting here ♡</h3>
+          <p id="memoryText">Every little moment matters.</p>
+          <button class="text-button" data-go="journal">Visit my memories →</button>
+        </div>
+      </div>
+
+      <div class="quick-stats">
+        <div><span>📝</span><strong id="statNotes">0</strong><small>notes</small></div>
+        <div><span>📖</span><strong id="statEntries">0</strong><small>memories</small></div>
+        <div><span>💌</span><strong id="statLetters">0</strong><small>letters</small></div>
+        <div><span>✨</span><strong id="statTasks">0</strong><small>tasks left</small></div>
+      </div>
+
+    </section>
+
+    <!-- SCRAPBOOK -->
+    <section class="page" id="scrapbook">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">A MESS OF PRETTY THOUGHTS</span>
+          <h2>My Scrapbook <span>🎀</span></h2>
+          <p>Stick your thoughts wherever your heart wants.</p>
+        </div>
+        <button class="primary-button" id="addNoteBtn">＋ Add a note</button>
+      </div>
+
+      <div class="scrap-tools">
+        <span>Choose a little decoration:</span>
+        <button data-sticker="🌷">🌷</button>
+        <button data-sticker="♡">♡</button>
+        <button data-sticker="🎀">🎀</button>
+        <button data-sticker="🦋">🦋</button>
+        <button data-sticker="⭐">⭐</button>
+        <button data-sticker="☁️">☁️</button>
+        <span class="tool-hint" id="stickerHint">Choose a sticker, then add a note.</span>
+      </div>
+
+      <div class="scrapboard" id="scrapboard">
+        <div class="board-caption">little pieces of me ♡</div>
+        <div id="scrapNotes"></div>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="page" id="journal">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">DEAR DIARY</span>
+          <h2>My Journal <span>📖</span></h2>
+          <p>Somewhere to put everything you cannot say out loud.</p>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <span>🌷 Today's writing prompt</span>
+        <strong id="journalPrompt">What is something you wish someone knew about you?</strong>
+        <button class="text-button" id="newPromptBtn">Another prompt ↻</button>
+      </div>
+
+      <div class="journal-layout">
+        <div class="paper-editor">
+          <div class="paper-decoration">✿ &nbsp; A PAGE FROM MY HEART &nbsp; ✿</div>
+          <label for="entryTitle">Give today a title</label>
+          <input id="entryTitle" placeholder="A day I want to remember..." maxlength="80">
+
+          <label for="entryMood">How are you feeling?</label>
+          <div class="mood-picker" id="moodPicker">
+            <button type="button" data-mood="Happy" class="selected">😊</button>
+            <button type="button" data-mood="Loved">🥰</button>
+            <button type="button" data-mood="Peaceful">😌</button>
+            <button type="button" data-mood="Hopeful">✨</button>
+            <button type="button" data-mood="Emotional">🥺</button>
+            <button type="button" data-mood="Sad">😔</button>
+            <button type="button" data-mood="Tired">😴</button>
+          </div>
+
+          <label for="entryText">Tell me about your day...</label>
+          <textarea id="entryText" rows="10" placeholder="Dear diary, today..."></textarea>
+          <label class="checkbox-label">
+            <input type="checkbox" id="makePrivate">
+            Keep this entry private from the memory garden display
+          </label>
+          <button class="primary-button full-button" id="saveEntryBtn">Save my memory & plant a flower 🌷</button>
+        </div>
+
+        <div class="memory-list">
+          <h3>Pages from my life</h3>
+          <div id="journalList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY GARDEN -->
+    <section class="page" id="garden">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">EVERY MEMORY PLANTS SOMETHING</span>
+          <h2>My Memory Garden <span>🌷</span></h2>
+          <p>A little flower for every day you've lived.</p>
+        </div>
+      </div>
+
+      <div class="garden-intro">
+        <span>🌱</span>
+        <div>
+          <h3>Look how much you've grown.</h3>
+          <p>Your journal entries become flowers here. Your difficult days belong in this garden too.</p>
+        </div>
+      </div>
+
+      <div class="garden-stats">
+        <div><strong id="flowerTotal">0</strong><small>flowers planted</small></div>
+        <div><strong id="moodTotal">0</strong><small>different moods</small></div>
+        <div><strong id="gardenDays">0</strong><small>days of memories</small></div>
+      </div>
+
+      <div class="garden-ground">
+        <div class="garden-sky">☁️　　🦋　　　 ☁️</div>
+        <div class="garden-sun">☀️</div>
+        <div class="garden-flower-field" id="flowerField"></div>
+        <div class="garden-grass"></div>
+      </div>
+      <div class="garden-legend">
+        <span>😊 Pink — Happy</span>
+        <span>😌 White — Peaceful</span>
+        <span>✨ Yellow — Hopeful</span>
+        <span>🥺 Purple — Emotional</span>
+      </div>
+    </section>
+
+    <!-- LETTERS -->
+    <section class="page" id="letters">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">A LITTLE GIFT FROM THE PAST</span>
+          <h2>Letters to Myself <span>💌</span></h2>
+          <p>Write something today. Let another version of you read it later.</p>
+        </div>
+        <button class="primary-button" id="writeLetterBtn">＋ Write a letter</button>
+      </div>
+
+      <div class="letter-banner">
+        <span>💌</span>
+        <div><h3>Dear future me...</h3><p>Whatever happens, I hope you remember how far you've come.</p></div>
+      </div>
+
+      <div class="letters-grid" id="lettersList"></div>
+    </section>
+
+    <!-- TO DO -->
+    <section class="page" id="todo">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">ONE LITTLE STEP AT A TIME</span>
+          <h2>Little Plans <span>☁️</span></h2>
+          <p>You don't need to do everything at once.</p>
+        </div>
+      </div>
+
+      <div class="todo-summary">
+        <div><strong id="todoRemaining">0</strong><small>things to do</small></div>
+        <div class="progress-track"><div id="todoProgress"></div></div>
+        <span id="todoPercent">0% completed</span>
+      </div>
+
+      <div class="todo-add">
+        <input id="taskInput" placeholder="A little thing I need to do...">
+        <input type="date" id="taskDate" aria-label="Task due date">
+        <button class="primary-button" id="addTaskBtn">Add task ＋</button>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-button active" data-filter="all">All</button>
+        <button class="filter-button" data-filter="active">To do</button>
+        <button class="filter-button" data-filter="done">Done</button>
+      </div>
+      <div id="taskList"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="page" id="calendar">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">LITTLE DATES, BIG MEMORIES</span>
+          <h2>My Calendar <span>🗓️</span></h2>
+          <p>Keep track of all the things that matter.</p>
+        </div>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="calendar-card">
+          <div class="calendar-top">
+            <button id="prevMonth">‹</button>
+            <h3 id="monthTitle"></h3>
+            <button id="nextMonth">›</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="event-panel">
+          <h3 id="selectedDateTitle">Your special dates ♡</h3>
+          <div id="eventList"></div>
+          <div class="event-form">
+            <h4>Add a little event</h4>
+            <input id="eventName" placeholder="Birthday, appointment...">
+            <input id="eventDate" type="date">
+            <button class="primary-button full-button" id="saveEventBtn">Save event ♡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE THOUGHTS -->
+    <section class="page" id="private">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">NO ONE NEEDS TO READ THIS</span>
+          <h2>Unsent Thoughts <span>🤍</span></h2>
+          <p>Write it. Let it out. You don't have to send it.</p>
+        </div>
+      </div>
+
+      <div class="private-paper">
+        <div class="paper-decoration">A LETTER I MAY NEVER SEND ♡</div>
+        <input id="unsentTitle" placeholder="To someone, or maybe no one...">
+        <textarea id="unsentText" rows="10" placeholder="There are things I wish I could say..."></textarea>
+        <button class="primary-button" id="saveUnsentBtn">Save privately ♡</button>
+      </div>
+      <div class="unsent-list" id="unsentList"></div>
+    </section>
+
+    <!-- VICTORIES -->
+    <section class="page" id="victories">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">THE LITTLE THINGS COUNT TOO</span>
+          <h2>Tiny Victories <span>✨</span></h2>
+          <p>Give yourself credit for the things you did today.</p>
+        </div>
+      </div>
+
+      <div class="victory-banner">
+        <span>🏆</span>
+        <div><h3>Look at you, making progress!</h3><p>Every small win deserves to be celebrated.</p></div>
+      </div>
+
+      <div class="victory-add">
+        <input id="victoryInput" placeholder="Today I managed to...">
+        <button class="primary-button" id="addVictoryBtn">Celebrate ＋</button>
+      </div>
+      <div class="victory-grid" id="victoryList"></div>
+    </section>
+
+    <footer>made with a little love, a lot of dreams & pink hearts ♡</footer>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
